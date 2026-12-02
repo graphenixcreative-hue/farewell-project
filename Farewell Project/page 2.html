@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>College Farewell | Journey</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  background: linear-gradient(135deg,#0f172a,#1b2b6b,#c33764);
+  color:#fff;
+}
+
+/* Navbar */
+nav{
+  position:sticky;
+  top:0;
+  padding:16px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+.logo{font-weight:700;font-size:20px;}
+nav a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:18px;
+  opacity:0.9;
+  transition:0.3s;
+}
+nav a:hover{opacity:1;color:#ffd6e8;}
+
+.container{
+  padding:60px 10%;
+}
+.header{
+  text-align:center;
+  margin-bottom:35px;
+}
+.header h1{
+  font-size:46px;
+}
+.header p{
+  opacity:0.9;
+  margin-top:8px;
+  font-size:18px;
+}
+
+/* Timeline */
+.timeline{
+  display:grid;
+  gap:18px;
+}
+.step{
+  background: rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.30);
+  transition:0.25s;
+}
+.step:hover{
+  transform: translateY(-4px);
+  background: rgba(255,255,255,0.13);
+}
+.step h3{
+  color:#ffe4f2;
+  margin-bottom:8px;
+  font-size:20px;
+}
+.step p{
+  line-height:1.8;
+  opacity:0.92;
+  font-size:16px;
+}
+
+.btns{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:12px 18px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.25s;
+}
+.btn.primary{
+  background: linear-gradient(90deg,#ff6cab,#7366ff);
+  color:white;
+}
+.btn.primary:hover{
+  transform: translateY(-3px);
+  box-shadow:0 14px 25px rgba(0,0,0,0.35);
+}
+.btn.secondary{
+  background: rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  color:white;
+}
+.btn.secondary:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.18);
+}
+
+footer{
+  text-align:center;
+  padding:18px;
+  opacity:0.85;
+  font-size:14px;
+}
+
+/* Animated background sparkles */
+/* Animated background sparkles: moved to starry.css */
+
+/* Text Glow Effect */
+.glow-text {
+    text-shadow: 0 0 10px rgba(255, 214, 232, 0.6),
+                 0 0 20px rgba(255, 214, 232, 0.4),
+                 0 0 30px rgba(255, 182, 217, 0.3);
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 214, 232, 0.4),
+                           0 0 20px rgba(255, 214, 232, 0.2),
+                           0 0 30px rgba(255, 182, 217, 0.1); }
+    50% { text-shadow: 0 0 20px rgba(255, 214, 232, 0.8),
+                      0 0 30px rgba(255, 214, 232, 0.6),
+                      0 0 40px rgba(255, 182, 217, 0.4); }
+}
+
+.header h1 {
+    text-shadow: 0 0 15px rgba(255, 214, 232, 0.5),
+                 0 0 30px rgba(255, 214, 232, 0.3);
+}
+
+.step h3 {
+    text-shadow: 0 0 10px rgba(255, 214, 232, 0.4),
+                 0 0 15px rgba(255, 182, 217, 0.2);
+}
+</style>
+<link rel="stylesheet" href="starry.css">
+</head>
+
+<body>
+<div id="bgSparkle"></div>
+<nav>
+  <div class="logo">Journey ✨</div>
+  <div>
+    <a href="Page 1.html">Home</a>
+    <a href="page 2.html">Journey</a>
+    <a href="Page 3.html">Letter</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="header">
+    <h1>Your College Journey 🌙</h1>
+    <p>Every semester was a chapter, every friend was a lesson.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="step">
+      <h3>🌱 First Year — The Beginning</h3>
+      <p>
+        New campus, new people, new fears. You entered as strangers,
+        and slowly became a family that understood each other without words.
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>📚 Second Year — The Growth</h3>
+      <p>
+        Deadlines, presentations, group projects, and endless chai (work)breaks.
+        You learned that friendship is also teamwork — even when life gets tough.
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>🎯 Final Year — The Strength</h3>
+      <p>
+        Pressure increased, dreams got bigger. Some people had smooth journeys,
+        some fought battles silently… and that’s what made them stronger.
+      </p>
+    </div>
+
+    <div class="step">
+      <h3>💫 What We Learned</h3>
+      <p>
+        Success is not just grades. It’s showing up again and again,
+        even when you feel tired, broken, or stuck.
+      </p>
+    </div>
+  </div>
+
+  <div class="btns">
+    <a class="btn secondary" href="Page 1.html">← Back Home</a>
+    <a class="btn primary" href="Page 3.html">Read Letter 💌 →</a>
+  </div>
+</div>
+
+<footer>College ends, but memories stay forever 💖</footer>
+
+<script src="starry.js"></script>
+
+</body>
+</html>

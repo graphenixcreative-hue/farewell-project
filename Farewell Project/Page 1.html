@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>College Farewell | Home</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  color:#fff;
+  overflow-x:hidden;
+  background: radial-gradient(circle at top left,#ff6cab,#7366ff,#0f172a);
+}
+
+/* Animated Background */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  overflow:hidden;
+}
+.blob{
+  position:absolute;
+  width:420px;height:420px;
+  border-radius:50%;
+  filter: blur(60px);
+  opacity:0.55;
+  animation: float 10s ease-in-out infinite;
+}
+.blob.one{background:#ff4ecd; top:-120px; left:-100px;}
+.blob.two{background:#5ee7ff; bottom:-160px; right:-120px; animation-delay:2s;}
+.blob.three{background:#ffd36e; top:40%; left:55%; width:300px;height:300px; animation-delay:4s;}
+@keyframes float{
+  0%,100%{transform:translateY(0) translateX(0) scale(1);}
+  50%{transform:translateY(-40px) translateX(30px) scale(1.05);}
+}
+
+/* Navbar */
+nav{
+  position:sticky;
+  top:0;
+  width:100%;
+  padding:16px 10%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.15);
+}
+.logo{
+  font-weight:700;
+  font-size:20px;
+  letter-spacing:0.5px;
+}
+nav .links a{
+  color:#fff;
+  text-decoration:none;
+  margin-left:18px;
+  font-weight:500;
+  opacity:0.9;
+  transition:0.3s;
+}
+nav .links a:hover{
+  opacity:1;
+  color:#ffe4f2;
+}
+
+/* Layout */
+.container{
+  padding:70px 10%;
+  display:grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap:30px;
+  align-items:center;
+}
+@media(max-width:900px){
+  .container{grid-template-columns:1fr; padding:50px 7%;}
+}
+
+.hero h1{
+  font-size:52px;
+  line-height:1.15;
+  margin-bottom:10px;
+}
+.hero h1 span{
+  background: linear-gradient(90deg,#ffd6e8,#ffffff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* NAME PART (NEW) */
+.nameTag{
+  display:inline-block;
+  margin-bottom:18px;
+  padding:10px 16px;
+  border-radius:14px;
+  background: rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.18);
+  backdrop-filter: blur(10px);
+  font-size:15px;
+  line-height:1.6;
+  opacity:0.95;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+.nameTag b{
+  color:#ffe4f2;
+}
+
+/* Hero text */
+.hero p{
+  font-size:18px;
+  opacity:0.92;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+/* Glass Card */
+.card{
+  background: rgba(255,255,255,0.10);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:22px;
+  padding:26px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.35);
+}
+.card h3{
+  font-size:20px;
+  margin-bottom:10px;
+  color:#ffe4f2;
+}
+.card p{
+  font-size:16px;
+  line-height:1.8;
+  opacity:0.92;
+}
+
+/* Buttons */
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.btn{
+  display:inline-block;
+  padding:12px 18px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.25s;
+}
+.btn.primary{
+  background: linear-gradient(90deg,#ff6cab,#7366ff);
+  color:white;
+}
+.btn.primary:hover{
+  transform: translateY(-3px);
+  box-shadow:0 14px 25px rgba(0,0,0,0.35);
+}
+.btn.secondary{
+  background: rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  color:white;
+}
+.btn.secondary:hover{
+  transform: translateY(-3px);
+  background: rgba(255,255,255,0.18);
+}
+
+/* Right Side Badge */
+.badge{
+  text-align:center;
+  padding:35px 22px;
+}
+.badge .cap{
+  font-size:70px;
+  filter: drop-shadow(0 10px 25px rgba(0,0,0,0.45));
+}
+.badge h2{
+  font-size:26px;
+  margin-top:8px;
+}
+.badge small{
+  opacity:0.85;
+  display:block;
+  margin-top:8px;
+  line-height:1.6;
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  padding:18px;
+  opacity:0.85;
+  font-size:14px;
+}
+
+/* CONFETTI CANVAS (NEW) */
+#confettiCanvas{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:5;
+}
+
+/* Animated background sparkles */
+/* Animated background sparkles: moved to starry.css */
+
+/* Text Glow Effect */
+.glow-text {
+    text-shadow: 0 0 10px rgba(255, 214, 232, 0.6),
+                 0 0 20px rgba(255, 214, 232, 0.4),
+                 0 0 30px rgba(255, 182, 217, 0.3);
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+    0%, 100% { text-shadow: 0 0 10px rgba(255, 214, 232, 0.4),
+                           0 0 20px rgba(255, 214, 232, 0.2),
+                           0 0 30px rgba(255, 182, 217, 0.1); }
+    50% { text-shadow: 0 0 20px rgba(255, 214, 232, 0.8),
+                      0 0 30px rgba(255, 214, 232, 0.6),
+                      0 0 40px rgba(255, 182, 217, 0.4); }
+}
+
+.hero h1 {
+    text-shadow: 0 0 15px rgba(255, 214, 232, 0.5),
+                 0 0 30px rgba(255, 214, 232, 0.3);
+}
+
+.nameTag {
+    text-shadow: 0 0 10px rgba(255, 214, 232, 0.4);
+}
+</style>
+<link rel="stylesheet" href="starry.css">
+</head>
+
+<body>
+
+<div id="bgSparkle"></div>
+
+<!-- Confetti Canvas -->
+<canvas id="confettiCanvas"></canvas>
+
+<div class="bg">
+  <div class="blob one"></div>
+  <div class="blob two"></div>
+  <div class="blob three"></div>
+</div>
+
+<nav>
+  <div class="logo">Farewell ✨</div>
+  <div class="links">
+    <a href="Page 1.html">Home</a>
+    <a href="page 2.html">Journey</a>
+    <a href="Page 3.html">Letter</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h1>College Farewell <span>2026</span> 🎓</h1>
+
+    <!-- NAME PART (EDIT THESE DETAILS) -->
+    <div class="nameTag">
+      For <b>Sumayya Rehman</b> 💖 <br>
+      Class of <b>2023–2026</b> • <b>CLG pta ni konsa</b>
+    </div>
+
+    <p>
+      This website is a small tribute to the friend who couldn’t attend the farewell,
+      but will always remain a part of Her college story.
+      Some friendships don’t need a stage — they need a heart.
+    </p>
+
+    <div class="card">
+      <h3>🌸 A special note</h3>
+      <p>
+        You didn’t miss the farewell… the farewell missed YOU.
+        Your struggles don’t reduce your value — they prove your strength.
+      </p>
+
+      <div class="actions">
+        <a class="btn primary" href="page 2.html">Explore Journey →</a>
+        <a class="btn secondary" href="Page 3.html">Read Letter 💌</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card badge">
+    <div class="cap">🎓</div>
+    <h2>Class Memories</h2>
+    <small>
+      Late night study sessions • Random laughs •
+      “Bas 5 minutes aur…” moments • Friendships forever
+    </small>
+  </div>
+</div>
+
+<footer>Made with love 💖 — because real friends always show up in different ways.</footer>
+
+<!-- SIDE CONFETTI SCRIPT (LEFT + RIGHT) -->
+<script>
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+let pieces = [];
+
+// Create confetti pieces from both sides
+for(let i=0;i<160;i++){
+  let fromLeft = Math.random() < 0.5;
+  pieces.push({
+    x: fromLeft ? -20 : canvas.width + 20,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 6 + 4,
+    speedX: fromLeft ? (Math.random() * 2 + 1) : -(Math.random() * 2 + 1),
+    speedY: Math.random() * 1.5 + 0.5,
+    rotation: Math.random() * 360,
+    rotSpeed: Math.random() * 6 - 3,
+    color: `hsl(${Math.random()*360},100%,70%)`
+  });
+}
+
+function animateConfetti(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  pieces.forEach(p=>{
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation * Math.PI/180);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+    ctx.restore();
+
+    p.x += p.speedX;
+    p.y += p.speedY;
+    p.rotation += p.rotSpeed;
+
+    // reset if out of screen
+    if(p.x < -50 || p.x > canvas.width + 50 || p.y > canvas.height + 50){
+      let fromLeft = Math.random() < 0.5;
+      p.x = fromLeft ? -20 : canvas.width + 20;
+      p.y = Math.random() * canvas.height * 0.7;
+    }
+  });
+
+  requestAnimationFrame(animateConfetti);
+}
+animateConfetti();
+</script>
+
+<script src="starry.js"></script>
+
+</body>
+</html>
